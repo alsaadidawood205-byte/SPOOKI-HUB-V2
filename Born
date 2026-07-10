@@ -1,0 +1,58 @@
+--=====================================
+-- N9 Optimizer | تقليل اللاج وضغط محسن
+-- المطور حسن 👑
+--=====================================
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local Lighting = game:GetService("Lighting")
+
+-- واجهة GUI
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "N9Optimizer"
+
+local textLabel = Instance.new("TextLabel", gui)
+textLabel.Size = UDim2.new(1, 0, 0, 40)
+textLabel.Position = UDim2.new(0, 0, 0, 0)
+textLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+textLabel.BackgroundTransparency = 0.4
+textLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+textLabel.Font = Enum.Font.SourceSansBold
+textLabel.TextSize = 24
+textLabel.TextStrokeTransparency = 0.5
+textLabel.Text = "✅ N9 - ضغط محسن وتم تقليل اللاج"
+textLabel.ZIndex = 9999
+
+-- ضبط الجودة للأقل
+settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+settings().Rendering.EagerBulkExecution = false
+workspace.StreamingEnabled = true
+
+-- إيقاف الظلال وتخفيف الإضاءة
+Lighting.GlobalShadows = false
+Lighting.FogEnd = 1e6
+Lighting.Brightness = 1
+Lighting.EnvironmentDiffuseScale = 0
+Lighting.EnvironmentSpecularScale = 0
+
+-- إزالة تفاصيل ثقيلة
+for _, obj in pairs(workspace:GetDescendants()) do
+    if obj:IsA("Texture") or obj:IsA("Decal") or obj:IsA("ParticleEmitter") or obj:IsA("Trail") then
+        obj:Destroy()
+    end
+end
+
+-- إيقاف الأصوات الثقيلة
+for _, sound in pairs(workspace:GetDescendants()) do
+    if sound:IsA("Sound") and sound.Playing then
+        sound.Volume = 0
+    end
+end
+
+-- تسريع الفيزياء
+settings().Physics.PhysicsEnvironmentalThrottle = Enum.EnviromentalPhysicsThrottle.Always
+
+-- زيادة FPS بقدر المستطاع
+game:GetService("RunService"):Set3dRenderingEnabled(true)
+
+print("✅ تم تحسين الأداء وتقليل اللاج (N9)")
